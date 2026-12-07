@@ -12,7 +12,7 @@ button:disabled{background:#1d323b;color:#adc1c8}:focus-visible{outline:3px soli
 <form id="f"><h1>Trinias操作ナビ</h1><label for="p">暗証番号</label><input id="p" type="password" inputmode="numeric" autocomplete="current-password" required autofocus><button id="b">開く</button><p id="m" role="status"></p></form>
 <script>
 const $=i=>document.getElementById(i);
-const data=fetch('data.bin?v=1796620509').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
+const data=fetch('data.bin?v=1796621664').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(()=>{});
 $('f').addEventListener('submit',async e=>{e.preventDefault();$('b').disabled=true;$('m').textContent='開いています。';let d;
  try{d=await data}catch(x){$('m').textContent='読み込めませんでした。通信を確かめて、ページを開き直してください。';$('b').disabled=false;return}
  try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode($('p').value.normalize('NFKC').trim()),'PBKDF2',false,['deriveKey']);
